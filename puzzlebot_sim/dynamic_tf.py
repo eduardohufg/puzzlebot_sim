@@ -9,41 +9,32 @@ import math
 
 class DifferentialJointStatePublisher(Node):
     def __init__(self):
-        super().__init__('differential_joint_state_publisher')
+        super().__init__('dynamic_tf')
 
-        # ── Parámetros ───────────────────────────────────────────────────
-        self.declare_parameter('wheel_radius',     0.05)
-        self.declare_parameter('wheel_separation', 0.18)
-        self.declare_parameter('circle_radius',    1.0)
-        self.declare_parameter('period',           15.0)
+        self.get_logger().info('Nodo dynamic_tf iniciado')
 
-        self.r = self.get_parameter('wheel_radius').value
-        self.L = self.get_parameter('wheel_separation').value
-        self.R = self.get_parameter('circle_radius').value
-        self.T = self.get_parameter('period').value
+        self.r = 0.05  # radio de las ruedas
+        self.L = 0.18  # separación entre ruedas
+        self.R = 1.0   # radio de la trayectoria circular
+        self.T = 15.0  # periodo para completar la vuelta
 
-        # ── Velocidades ──────────────────────────────────────────────────
+        # Velocidades 
         self.v     = 2 * math.pi * self.R / self.T
         self.omega = self.v / self.R
         self.phi_r = (self.v + self.omega * self.L / 2) / self.r
         self.phi_l = (self.v - self.omega * self.L / 2) / self.r
 
-        self.get_logger().info(
-            f'φ_r={self.phi_r:.3f} rad/s  φ_l={self.phi_l:.3f} rad/s'
-        )
-
-        # ── Estado ───────────────────────────────────────────────────────
+        # Estado del robot
         self.x       = self.R
         self.y       = 0.0
         self.theta   = math.pi / 2
         self.angle_r = 0.0
         self.angle_l = 0.0
 
-        # ── Publishers ───────────────────────────────────────────────────
-        # robot_state_publisher escucha /joint_states y publica los TFs de ruedas
+        # Publishers
+     
         self.joint_pub = self.create_publisher(JointState, '/joint_states', 10)
 
-        # Solo necesitamos el TF del cuerpo: map → base_footprint
         self.tf_broadcaster = TransformBroadcaster(self)
 
         self.dt     = 0.05
@@ -55,24 +46,24 @@ class DifferentialJointStatePublisher(Node):
         dt  = (now - self.t_prev).nanoseconds / 1e9
         self.t_prev = now
 
-        # ── Cinemática diferencial ───────────────────────────────────────
+        # Cinemática diferencial 
         v_r = self.phi_r * self.r
         v_l = self.phi_l * self.r
 
-        v     = (v_r + v_l) / 2.0
+        v = (v_r + v_l) / 2.0
         omega = (v_r - v_l) / self.L
 
-        self.x     += v * math.cos(self.theta) * dt
-        self.y     += v * math.sin(self.theta) * dt
+        self.x += v * math.cos(self.theta) * dt
+        self.y += v * math.sin(self.theta) * dt
         self.theta += omega * dt
-        self.theta  = math.atan2(math.sin(self.theta), math.cos(self.theta))
+        self.theta = math.atan2(math.sin(self.theta), math.cos(self.theta))
 
         self.angle_r += self.phi_r * dt
         self.angle_l += self.phi_l * dt
 
         stamp = now.to_msg()
 
-        # ── TF: map → base_footprint (posición del robot) ────────────────
+        # TF map -> base_footprint
         tf_msg = TransformStamped()
         tf_msg.header.stamp    = stamp
         tf_msg.header.frame_id = 'map'
@@ -87,15 +78,14 @@ class DifferentialJointStatePublisher(Node):
         tf_msg.transform.rotation.w = q[3]
         self.tf_broadcaster.sendTransform(tf_msg)
 
-        # ── JointState: rotación de cada rueda ───────────────────────────
-        # robot_state_publisher toma estos valores y publica los TFs
-        # base_footprint → wheel_r_joint y base_footprint → wheel_l_joint
+        # Rotación de cada rueda
+
         js = JointState()
         js.header.stamp = stamp
-        js.name         = ['wheel_r_joint', 'wheel_l_joint']  # nombres exactos del URDF
-        js.position     = [self.angle_r,     self.angle_l]    # radianes acumulados
-        js.velocity     = [self.phi_r,        self.phi_l]     # rad/s
-        js.effort       = [0.0,               0.0]
+        js.name = ['wheel_r_joint', 'wheel_l_joint']  
+        js.position = [self.angle_r, self.angle_l] 
+        js.velocity = [self.phi_r, self.phi_l]
+        js.effort = [0.0, 0.0]
         self.joint_pub.publish(js)
 
 
@@ -110,7 +100,6 @@ def main(args=None):
         if rclpy.ok():
             rclpy.shutdown()
         node.destroy_node()
-
 
 if __name__ == '__main__':
     main()

@@ -4,11 +4,11 @@ Panels:
     Property Tree Widget:
       Expanded:
         - /Global Options1
-        - /Robot 11
-        - /Robot 21
+        - /RobotModel robot11
+        - /RobotModel robot21
+        - /RobotModel robot31
         - /TF1
       Splitter Ratio: 0.5
-  - Class: rviz_common/Views
     Name: Views
     Splitter Ratio: 0.5
 
@@ -34,11 +34,10 @@ Visualization Manager:
       Reference Frame: <Fixed Frame>
       Value: true
 
-    # ── Robot 1 ────────────────────────────────────────────────────────
+    # ── Robot 1 ────────────────────────────────────────────────────
     - Alpha: 1
       Class: rviz_default_plugins/RobotModel
       Collision Enabled: false
-      Description File: ""
       Description Source: Topic
       Description Topic:
         Depth: 5
@@ -53,44 +52,19 @@ Visualization Manager:
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
-        base_footprint:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        base_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        caster:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        wheel_r:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        wheel_l:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
       Mass Properties:
         Inertia: false
         Mass: false
-      Name: Robot 1
+      Name: RobotModel robot1
       TF Prefix: robot1
       Update Interval: 0
       Value: true
       Visual Enabled: true
 
-    # ── Robot 2 ────────────────────────────────────────────────────────
+    # ── Robot 2 ────────────────────────────────────────────────────
     - Alpha: 1
       Class: rviz_default_plugins/RobotModel
       Collision Enabled: false
-      Description File: ""
       Description Source: Topic
       Description Topic:
         Depth: 5
@@ -105,46 +79,51 @@ Visualization Manager:
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
-        base_footprint:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        base_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        caster:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        wheel_r:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        wheel_l:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
       Mass Properties:
         Inertia: false
         Mass: false
-      Name: Robot 2
+      Name: RobotModel robot2
       TF Prefix: robot2
       Update Interval: 0
       Value: true
       Visual Enabled: true
 
-    # ── TF — muestra frames de ambos robots ───────────────────────────
+    # ── Robot 3 ────────────────────────────────────────────────────
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot3/robot_description
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: RobotModel robot3
+      TF Prefix: robot3
+      Update Interval: 0
+      Value: true
+      Visual Enabled: true
+
+    # ── TF (todos los robots) ──────────────────────────────────────
     - Class: rviz_default_plugins/TF
       Enabled: true
       Frame Timeout: 15
       Frames:
         All Enabled: true
         map:
+          Value: true
+        robot1/odom:
           Value: true
         robot1/base_footprint:
           Value: true
@@ -156,6 +135,8 @@ Visualization Manager:
           Value: true
         robot1/caster:
           Value: true
+        robot2/odom:
+          Value: true
         robot2/base_footprint:
           Value: true
         robot2/base_link:
@@ -166,6 +147,18 @@ Visualization Manager:
           Value: true
         robot2/caster:
           Value: true
+        robot3/odom:
+          Value: true
+        robot3/base_footprint:
+          Value: true
+        robot3/base_link:
+          Value: true
+        robot3/wheel_r:
+          Value: true
+        robot3/wheel_l:
+          Value: true
+        robot3/caster:
+          Value: true
       Marker Scale: 0.3
       Name: TF
       Show Arrows: true
@@ -173,22 +166,33 @@ Visualization Manager:
       Show Names: true
       Tree:
         map:
-          robot1/base_footprint:
-            robot1/base_link:
-              robot1/wheel_r:
-                {}
-              robot1/wheel_l:
-                {}
-              robot1/caster:
-                {}
-          robot2/base_footprint:
-            robot2/base_link:
-              robot2/wheel_r:
-                {}
-              robot2/wheel_l:
-                {}
-              robot2/caster:
-                {}
+          robot1/odom:
+            robot1/base_footprint:
+              robot1/base_link:
+                robot1/wheel_r:
+                  {}
+                robot1/wheel_l:
+                  {}
+                robot1/caster:
+                  {}
+          robot2/odom:
+            robot2/base_footprint:
+              robot2/base_link:
+                robot2/wheel_r:
+                  {}
+                robot2/wheel_l:
+                  {}
+                robot2/caster:
+                  {}
+          robot3/odom:
+            robot3/base_footprint:
+              robot3/base_link:
+                robot3/wheel_r:
+                  {}
+                robot3/wheel_l:
+                  {}
+                robot3/caster:
+                  {}
       Update Interval: 0
       Value: true
 
@@ -238,14 +242,14 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 5.0
+      Distance: 8.0
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 1.0
+        X: 0.0
         Y: 0.0
         Z: 0.0
       Focal Shape Fixed Size: true
@@ -253,10 +257,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.7
-      Target Frame: <Fixed Frame>
+      Pitch: 0.8
+      Target Frame: map
       Value: Orbit (rviz)
-      Yaw: 5.5
+      Yaw: 0.785
     Saved: ~
 
 Window Geometry:

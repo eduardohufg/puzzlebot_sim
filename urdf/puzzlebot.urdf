@@ -14,10 +14,10 @@
 
   <!-- ========== LINKS ========== -->
 
-  <!-- base_footprint: proyección del robot en el suelo, sin geometría -->
+  <!-- base_footprint -->
   <link name="base_footprint"/>
 
-  <!-- base_link: cuerpo principal del robot -->
+  <!-- base_link -->
   <link name="base_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -27,22 +27,9 @@
       </geometry>
       <material name="white"/>
     </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.20 0.18 0.10"/>
-      </geometry>
-    </collision>
-    <inertial>
-      <mass value="1.0"/>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <inertia ixx="0.0047" ixy="0.0" ixz="0.0"
-               iyy="0.0058" iyz="0.0"
-               izz="0.0083"/>
-    </inertial>
   </link>
 
-  <!-- wheel_r: llanta derecha -->
+  <!-- wheel_r -->
   <link name="wheel_r">
     <visual>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
@@ -52,22 +39,9 @@
       </geometry>
       <material name="dark_grey"/>
     </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry>
-        <cylinder radius="0.05" length="0.02"/>
-      </geometry>
-    </collision>
-    <inertial>
-      <mass value="0.1"/>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <inertia ixx="0.0001302" ixy="0.0" ixz="0.0"
-               iyy="0.0001302" iyz="0.0"
-               izz="0.000125"/>
-    </inertial>
   </link>
 
-  <!-- wheel_l: llanta izquierda -->
+  <!-- wheel_l: -->
   <link name="wheel_l">
     <visual>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
@@ -77,22 +51,9 @@
       </geometry>
       <material name="dark_grey"/>
     </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry>
-        <cylinder radius="0.05" length="0.02"/>
-      </geometry>
-    </collision>
-    <inertial>
-      <mass value="0.1"/>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <inertia ixx="0.0001302" ixy="0.0" ixz="0.0"
-               iyy="0.0001302" iyz="0.0"
-               izz="0.000125"/>
-    </inertial>
   </link>
 
-  <!-- caster: rueda loca trasera -->
+  <!-- caster -->
   <link name="caster">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -102,31 +63,18 @@
       </geometry>
       <material name="orange"/>
     </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <sphere radius="0.02"/>
-      </geometry>
-    </collision>
-    <inertial>
-      <mass value="0.05"/>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <inertia ixx="0.000004" ixy="0.0" ixz="0.0"
-               iyy="0.000004" iyz="0.0"
-               izz="0.000004"/>
-    </inertial>
   </link>
 
   <!-- ========== JOINTS ========== -->
 
-  <!-- base_footprint → base_link: desplazamiento vertical = radio de la llanta -->
+  <!-- base_footprint -> base_link -->
   <joint name="base_footprint_joint" type="fixed">
     <parent link="base_footprint"/>
     <child link="base_link"/>
     <origin xyz="0 0 0.05" rpy="0 0 0"/>
   </joint>
 
-  <!-- base_link → wheel_r: llanta derecha, gira en eje Y -->
+  <!-- base_link -> wheel_r -->
   <joint name="wheel_r_joint" type="continuous">
     <parent link="base_link"/>
     <child link="wheel_r"/>
@@ -134,7 +82,7 @@
     <axis xyz="0 1 0"/>
   </joint>
 
-  <!-- base_link → wheel_l: llanta izquierda, gira en eje Y -->
+  <!-- base_link -> wheel_l -->
   <joint name="wheel_l_joint" type="continuous">
     <parent link="base_link"/>
     <child link="wheel_l"/>
@@ -142,7 +90,7 @@
     <axis xyz="0 1 0"/>
   </joint>
 
-  <!-- base_link → caster: rueda loca trasera, gira en eje Z (orientable) -->
+  <!-- base_link -> caster -->
   <joint name="caster_joint" type="fixed">
     <parent link="base_link"/>
     <child link="caster"/>

@@ -2,26 +2,28 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch_ros.actions import Node
-import xacro
 
 
 def generate_launch_description():
 
     pkg_share = get_package_share_directory('puzzlebot_sim')
-    urdf_file = os.path.join(pkg_share, 'urdf', 'crayola.urdf')
+    urdf_file = os.path.join(pkg_share, 'urdf', 'puzzlebot.urdf')
     rviz_config = os.path.join(pkg_share, 'rviz', 'puzzlebot_rviz.rviz')
 
-    robot_description = xacro.process_file(urdf_file).toxml()
+    with open(urdf_file, 'r') as f:
+        robot_description = f.read()
 
     l_d = LaunchDescription([
 
+        # TF estático: odom → base_footprint  (origen de la odometría)
         Node(
             package='tf2_ros',
             executable='static_transform_publisher',
-            name='map_to_odom',
-            arguments=['1', '1', '0', '0', '0', '0', 'map', 'base_footprint'],
+            name='odom_to_base_footprint',
+            arguments=['0', '0', '0', '0', '0', '0', 'map', 'base_footprint'],
         ),
 
+        # robot_state_publisher: publica TFs del URDF basándose en joint states
         Node(
             package='robot_state_publisher',
             executable='robot_state_publisher',
@@ -30,9 +32,9 @@ def generate_launch_description():
         ),
 
         Node(
-            package='joint_state_publisher_gui',
-            executable='joint_state_publisher_gui',
-            name='joint_state_publisher_gui',
+            package='puzzlebot_sim',
+            executable='dynamic_tf',
+            name='dynamic_tf'
         ),
 
         # RViz

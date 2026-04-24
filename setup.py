@@ -31,6 +31,8 @@ setup(
         'console_scripts': [
             'static_tf = puzzlebot_sim.static_tf:main',
             'dynamic_tf = puzzlebot_sim.dynamic_tf:main',
+            'robot_odom = puzzlebot_sim.robot_odom:main',
+            'vpf = puzzlebot_sim.vpf:main',
         ],
     },
 )
